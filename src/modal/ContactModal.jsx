@@ -5,44 +5,94 @@ function ContactModal({ onClose }) {
 
     return (
         <>
-            <div className="bg-black/90 blur h-screen w-full top-0 z-30 fixed" onClick={onClose}></div>
-            <section className="fixed top-20 left-130 z-50 w-150 bg-gray-200 h-150 pt-10  px-10">
-                <h1 className="text-2xl">Send us a message</h1>
-                <p className="text-sm font-normal text-gray-500">Choose the type of inquiry and tell us more about what you need.</p>
+            <div  
+                className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40"  onClick={onClose}>
 
-                <div className="">
-                    <div className="flex justify-start gap-20 mt-2">
+           </div>
+
+            <section className="fixed inset-0 z-50 flex items-center justify-center px-4">
+
+                <div className="bg-gray-200 w-full max-w-2xl rounded-lg p-8">
+
+                    <h1 className="text-2xl font-semibold">Send us a message</h1>
+                    <p className="text-sm text-gray-500">
+                        Choose the type of inquiry and tell us more about what you need.
+                    </p>
+
+                    <div className="mt-6 space-y-4">
+
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                            <div>
+                                <h1 className="text-sm font-normal">Name</h1>
+                                <input
+                                    className="h-12 w-full bg-gray-200 border border-gray-400 px-3"
+                                    type="text"
+                                    placeholder="Your Name"
+                                />
+                            </div>
+
+                            <div>
+                                <h1 className="text-sm font-normal">Email</h1>
+                                <input
+                                    className="h-12 w-full bg-gray-200 border border-gray-400 px-3"
+                                    type="text"
+                                    placeholder="Email"
+                                />
+                            </div>
+
+                        </div>
+
+
+
+                        <select className="h-12 w-full bg-gray-200 border border-gray-400 px-3">
+                            <option className="text-gray-500">Type of Inquiry</option>
+                            <option>First Choice</option>
+                            <option>Second Choice</option>
+                            <option>Third Choice</option>
+                        </select>
+
+
+
                         <div>
-
-                            <h1 className="text-sm font-normal">Name</h1>
-                            <input className="h-15  w-50 bg-gray-200 border border-gray-400" type="text" placeholder="Your Name" />
+                            <h1 className="text-sm font-normal">Message</h1>
+                            <textarea
+                                className="h-32 w-full border border-gray-400 mt-2 p-3"
+                                placeholder="Additional notes"
+                            ></textarea>
                         </div>
-                        <div className="ml-10">
 
-                            <h1 className="text-sm font-normal">Email</h1>
-                            <input className=" h-15 w-50 bg-gray-200 border border-gray-400" type="text" placeholder="Email" />
+
+
+                        <div className="flex gap-2 text-xs">
+                            <input type="checkbox" className="w-4 h-4 mt-1" />
+                            <p>
+                                By sending this form, I agree to the Terms of Service and Privacy Policy.
+                            </p>
                         </div>
-                    </div>
-                    <select name="" id="" className="h-15 w-full bg-gray-200 border border-gray-400 mt-2">
-                        <option value="" className="text-gray-500">Type of Inquiry</option>
-                        <option value="">Firat Choice</option>
-                        <option value="">Second Choice</option>
-                        <option value="">Third Choice</option>
-                    </select>
-                    <h1 className="text-sm font-normal mt-2">Message</h1>
-                    <input type="text" className="h-50 w-full border-1 border-gray-400 mt-2" placeholder="Additional notes" />
-                    <div className="flex gap-2 text-xs font-normal">
 
-                    <input type="checkbox" className="" />
-                    <p>By sending this form, I agree to the Terms of Service and Privacy Policy.</p>
-                    </div>
 
-                    <div className="flex justify-center gap-10 mt-2">
-                        <button className=" hover:scale-90 duration-500 hover:text-white bg-black/60 py-5 px-10">SEND MESSAGE</button>
-                        <button className=" hover:scale-90 duration-500 bg-gray-200 hover:bg-black/60 hover:text-white border border-gray-400 py-5 px-5" onClick={onClose}>CANCEL</button>
+
+                        <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+
+                            <button className="cursor-pointer hover:scale-95 transition bg-black/80 text-white py-3 px-6">
+                                SEND MESSAGE
+                            </button>
+
+                            <button
+                                className=" cursor-pointer hover:scale-95 transition border border-gray-400 py-3 px-6 hover:bg-black/70 hover:text-white"
+                                onClick={onClose}
+                            >
+                                CANCEL
+                            </button>
+
+                        </div>
+
                     </div>
 
                 </div>
+
             </section>
 
         </>
